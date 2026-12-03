@@ -1,0 +1,2 @@
+# Make a backup of home directory every hour
+0 * * * * /usr/local/bin/backup_homes.sh >> /var/log/backup_homes.log 2>&1
