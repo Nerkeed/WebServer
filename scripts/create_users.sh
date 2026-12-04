@@ -9,7 +9,6 @@ function create_users() {
     # iterate through a loop 10 times 
     for ((i=1; i<=10; i++)); do
         username=$(printf "user%02d" "$i")
-        echo "$username"
 
         # if username exists, skip
         if id "$username" &>/dev/null; then # if id of $username says user exists; dismiss of any output
@@ -21,11 +20,12 @@ function create_users() {
         sudo useradd -m "$username"
         echo "Welcome to $username home directory." | sudo tee "/home/$username/README.txt" > /dev/null
 
-        sudo chown "$username:$username" "/home/$username/README.txt" # change the ownership to $username
+        # change the owner to username and group to apache2
+        sudo chown -R "$username:$www-data" "/home/$username"
 
         # change permissions of $username and README.txt of said $username
         sudo chmod 750 "/home/$username"
-        sudo chmod 644 "/home/$username/README.txt"
+        sudo chmod 640 "/home/$username/README.txt"
 
         echo "Created $username"
     done

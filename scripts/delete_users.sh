@@ -13,7 +13,7 @@ function delete_users() {
             sudo userdel -r "$username" # -r argument removes user's home directory too
             echo "deleted $username"
         else # if user does not exists, skip
-            echo "$username already exists, skipping"
+            echo "$username does not exist, skipping"
         fi
     done
 }
