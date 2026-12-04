@@ -1,14 +1,13 @@
 #!/bin/bash
 
-# Author: Illia Svyrydenko (Nerkeed)
 # Date: November 24, 2026
 # Desc: - archives /home directory into a timestamped tar.gz file inside /srv/backups folder
 #       - keeps the last 24 backups and deletes older ones     
 
 function backup_homes() {
     BACKUP_DIR="/srv/backups/" # directory to backups
-    #SOURCE_DIR="/tmp/backups/home" # exists for testing purposes only
-    SOURCE_DIR="/home" # user's home directory
+    SOURCE_DIR="/tmp/backups/home" # exists for testing purposes only
+    #SOURCE_DIR="/home" # user's home directory
     SOURCE_NAME=$(basename "$SOURCE_DIR") #extracts the last part from the SOURCE_DIR after the last slash (excludes trailing ones)
     BACKUP_CAP=24 # max number of existing backups at once
     TIMESTAMP=$(date +%Y-%m-%d_%H-%M-%S) # timestamp for the backups

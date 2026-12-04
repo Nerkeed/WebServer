@@ -4,7 +4,7 @@
 # Date: October 19, 2026
 # Desc: deletes users starting from "user01" up to "user10" inclusive
 
-function deleteUsers() {
+function delete_users() {
     for ((i=1; i<=10; i++)); do
         username=$(printf "user%02d" "$i")
 
@@ -18,4 +18,4 @@ function deleteUsers() {
     done
 }
 
-deleteUsers
+delete_users
